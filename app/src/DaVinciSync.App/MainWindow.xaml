@@ -1,0 +1,177 @@
+<Window x:Class="DaVinciSync.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:DaVinciSync.App.Controls"
+        xmlns:v="clr-namespace:DaVinciSync.App.Views"
+        Style="{StaticResource AppWindow}"
+        Title="DaVinciSync" Width="1120" Height="740" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolVis" />
+
+    <!-- Строка источника / назначения -->
+    <DataTemplate x:Key="EntryTemplate">
+      <DockPanel MinHeight="36">
+        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Enabled}" Margin="0,0,12,0"
+                  ToolTip="Снятая галочка отключает запись, но оставляет её в списке" />
+        <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" MinHeight="32" Padding="10,0"
+                Click="RemoveEntry_Click" Tag="{Binding}" ToolTip="Убрать из списка" AutomationProperties.Name="Убрать из списка">
+          <Path Data="M1,1 L11,11 M11,1 L1,11" Stroke="{StaticResource Text2}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+        </Button>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding KindLabel}" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="12,0" />
+        <TextBlock Text="{Binding Path}" FontFamily="{StaticResource Mono}" FontSize="13" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+      </DockPanel>
+    </DataTemplate>
+  </Window.Resources>
+
+  <DockPanel>
+    <c:WindowHeader DockPanel.Dock="Top" Caption="DaVinciSync" />
+
+    <TabControl x:Name="Tabs" Style="{StaticResource AppTabs}" SelectionChanged="Tabs_SelectionChanged">
+      <TabItem x:Name="ProjectsTab" Header="Проекты">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="300" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Проекты -->
+      <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
+        <DockPanel Margin="20,24,20,20">
+          <TextBlock DockPanel.Dock="Top" Text="Проекты" Style="{StaticResource H1}" Margin="0,0,0,12" />
+          <Button DockPanel.Dock="Bottom" Content="Запустить все" Style="{StaticResource Primary}" Click="RunAll_Click"
+                  ToolTip="Запускает проекты с галочкой, по очереди" Margin="0,12,0,0" />
+          <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <Button Content="Создать" Style="{StaticResource Small}" Click="NewProject_Click" Margin="0,0,6,6" />
+            <Button Content="Копировать" Style="{StaticResource Small}" Click="CopyProject_Click" Margin="0,0,6,6" />
+            <Button Content="Переименовать" Style="{StaticResource Small}" Click="RenameProject_Click" Margin="0,0,6,6" />
+            <Button Content="Удалить" Style="{StaticResource Small}" Click="DeleteProject_Click" Margin="0,0,6,6" />
+          </WrapPanel>
+          <ListBox x:Name="ProjectList" SelectionChanged="ProjectList_SelectionChanged">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <DockPanel MinHeight="32">
+                  <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Enabled}" Margin="0,0,10,0"
+                            ToolTip="«Запустить все» и расписание пропускают проекты без галочки" />
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- Выбранный проект -->
+      <DockPanel Grid.Column="1" x:Name="ProjectPane">
+        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="28,14">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Запустить проект" Style="{StaticResource Primary}" Click="RunProject_Click" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Последний запуск" Style="{StaticResource Caption}" />
+              <TextBlock Text="{Binding LastResult}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="28,24,28,16">
+            <TextBlock Text="{Binding Name}" Style="{StaticResource H1}" FontSize="28" Margin="0,0,0,4" />
+            <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,0,0,16"
+                       Text="Все включённые источники копируются во все включённые назначения. Папка попадает в назначение в папку со своим именем, отдельные файлы — прямо в корень назначения." />
+
+            <!-- Ошибки настройки -->
+            <Border x:Name="ErrorBanner" Visibility="Collapsed" Background="#14D97757" BorderBrush="{StaticResource Clay}"
+                    BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,16">
+              <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="{StaticResource Slate}" />
+            </Border>
+
+            <DockPanel Margin="0,0,0,8">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Добавить файлы" Style="{StaticResource Small}" Click="AddFiles_Click" Margin="0,0,8,0"
+                        ToolTip="Отдельные файлы копируются прямо в корень назначения" />
+                <Button Content="Добавить папку" Style="{StaticResource Small}" Click="AddSource_Click"
+                        ToolTip="Папка попадает в назначение в папку со своим именем" />
+              </StackPanel>
+              <TextBlock Text="Источники" Style="{StaticResource H2}" VerticalAlignment="Center" />
+            </DockPanel>
+            <Border Style="{StaticResource CardBorder}" Padding="6" Margin="0,0,0,24">
+              <Grid>
+                <ListBox x:Name="SourceList" ItemsSource="{Binding Sources}" ItemTemplate="{StaticResource EntryTemplate}" />
+                <TextBlock x:Name="NoSources" Text="Добавьте папки или отдельные файлы, которые нужно копировать." Style="{StaticResource Caption}"
+                           Margin="12,10" FontSize="13" />
+              </Grid>
+            </Border>
+
+            <DockPanel Margin="0,0,0,8">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="CloudButton" Content="Облако ▾" Style="{StaticResource Small}" Margin="0,0,8,0" Click="Cloud_Click"
+                        ToolTip="Папка на Яндекс Диске (OneDrive и Google Диск — в следующих версиях)">
+                  <Button.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="Яндекс Диск…" Click="AddYandex_Click" />
+                      <MenuItem Header="OneDrive — скоро" IsEnabled="False" />
+                      <MenuItem Header="Google Диск — скоро" IsEnabled="False" />
+                    </ContextMenu>
+                  </Button.ContextMenu>
+                </Button>
+                <Button Content="Добавить папку" Style="{StaticResource Small}" Click="AddDest_Click" />
+              </StackPanel>
+              <TextBlock Text="Назначения" Style="{StaticResource H2}" VerticalAlignment="Center" />
+            </DockPanel>
+            <Border Style="{StaticResource CardBorder}" Padding="6">
+              <Grid>
+                <ListBox x:Name="DestList" ItemsSource="{Binding Destinations}" ItemTemplate="{StaticResource EntryTemplate}" />
+                <TextBlock x:Name="NoDests" Text="Добавьте папки, куда копировать: локальные, сетевые или на Яндекс Диске." Style="{StaticResource Caption}"
+                           Margin="12,10" FontSize="13" />
+              </Grid>
+            </Border>
+
+            <DockPanel Margin="0,24,0,8">
+              <Button DockPanel.Dock="Right" Content="Изменить" Style="{StaticResource Small}" Click="EditSchedule_Click" />
+              <TextBlock Text="Расписание" Style="{StaticResource H2}" VerticalAlignment="Center" />
+            </DockPanel>
+            <Border Style="{StaticResource CardBorder}" Padding="16,12">
+              <DockPanel>
+                <Path DockPanel.Dock="Left" Data="M9,1.5 A7.5,7.5 0 1 1 8.99,1.5 Z M9,5 V9.2 L11.8,11" Stroke="{StaticResource Text2}"
+                      StrokeThickness="1.3" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ScheduleText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+              </DockPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+
+      <!-- Пустое состояние -->
+      <StackPanel x:Name="EmptyPane" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420" Visibility="Collapsed">
+        <TextBlock Text="Создайте первый проект" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,0,0,8" />
+        <TextBlock Style="{StaticResource Body}" TextAlignment="Center" Margin="0,0,0,16"
+                   Text="Проект — это набор папок-источников и папок-назначений, которые копируются вместе." />
+        <Button Content="Создать проект" Style="{StaticResource Primary}" HorizontalAlignment="Center" Click="NewProject_Click" />
+      </StackPanel>
+    </Grid>
+      </TabItem>
+
+      <TabItem x:Name="RunTab">
+        <TabItem.Header>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Выполнение" VerticalAlignment="Center" />
+            <Border x:Name="RunBadge" Background="{StaticResource Clay}" CornerRadius="8" Padding="6,1" Margin="8,0,0,0"
+                    VerticalAlignment="Center" Visibility="Collapsed">
+              <TextBlock x:Name="RunBadgeText" Foreground="White" FontSize="11" />
+            </Border>
+          </StackPanel>
+        </TabItem.Header>
+        <v:ProgressView x:Name="Progress" />
+      </TabItem>
+
+      <TabItem x:Name="LogTab" Header="Журнал">
+        <v:LogView x:Name="LogPane" />
+      </TabItem>
+
+      <TabItem x:Name="SettingsTab" Header="Настройки">
+        <v:SettingsView x:Name="SettingsPane" />
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

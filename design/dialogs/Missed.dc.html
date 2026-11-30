@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пропущенные запуски</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5E5D59}a:hover{color:#141413}
+</style>
+</helmet>
+<div style="width: 560px; height: 480px; box-sizing: border-box; background: #FAF9F5; border: 1px solid rgba(31,30,29,0.15); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; font-family: 'Anthropic Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #141413">
+<div style="height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 16px; background: #F0EEE6; border-bottom: 1px solid rgba(31,30,29,0.1)">
+<img src="/_blob/980f90d9da6249fd246e0e8bfbd01249" alt="Логотип" style="width: 24px; height: 24px; display: block; margin-right: 10px">
+<span style="font-size: 13px; color: #3D3D3A; margin-right: auto">Синхронизация</span>
+<button aria-label="Закрыть" style="width: 44px; height: 36px; border: 0; background: transparent; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="#3D3D3A" stroke-width="1.4" stroke-linecap="round"></path></svg></button>
+</div>
+<div style="flex-grow: 1; padding: 28px 28px 8px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11.5" fill="none" stroke="#D97757" stroke-width="1.6"></circle><path d="M14 8v6.5l4 2.5" fill="none" stroke="#D97757" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h1 style="margin: 0; font-family: 'Anthropic Serif', Georgia, 'Times New Roman', Times, serif; font-size: 24px; font-weight: 500; line-height: 1.3">Пропущенные запуски</h1>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3D3D3A">Пока компьютер был выключен, по расписанию должны были запуститься эти проекты. Отметьте, какие выполнить сейчас.</p>
+<div style="background: #FFFFFF; border: 1px solid rgba(31,30,29,0.15); border-radius: 10px; display: flex; flex-direction: column">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border-bottom: 1px solid rgba(31,30,29,0.1); cursor: pointer">
+<input type="checkbox" defaultChecked="{{ true }}" style="width: 18px; height: 18px; accent-color: #141413; margin: 0">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px">Документы</span>
+<span style="font-size: 12px; color: #5E5D59">Ежедневно в 22:00 · пропущен 29 ноября, 22:00</span>
+</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border-bottom: 1px solid rgba(31,30,29,0.1); cursor: pointer">
+<input type="checkbox" defaultChecked="{{ true }}" style="width: 18px; height: 18px; accent-color: #141413; margin: 0">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px">Фото</span>
+<span style="font-size: 12px; color: #5E5D59">Пн, ср, пт в 21:30 · пропущен 29 ноября, 21:30</span>
+</span>
+</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; cursor: pointer">
+<input type="checkbox" style="width: 18px; height: 18px; accent-color: #141413; margin: 0">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px">Почта</span>
+<span style="font-size: 12px; color: #5E5D59">Каждые 6 часов · пропущено 2 запуска, выполнится один</span>
+</span>
+</label>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #5E5D59">Запуск пройдёт по правилам расписания, без диалогов. Проекты выполнятся по очереди.</p>
+</div>
+<div style="flex-shrink: 0; padding: 12px 28px 24px; display: flex; align-items: center; justify-content: flex-end; gap: 8px">
+<button style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid rgba(31,30,29,0.3); background: #FFFFFF; color: #141413; font: inherit; font-size: 14px; cursor: pointer">Пропустить</button>
+<button style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #141413; background: #141413; color: #FAF9F5; font: inherit; font-size: 14px; cursor: pointer">Выполнить отмеченные</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

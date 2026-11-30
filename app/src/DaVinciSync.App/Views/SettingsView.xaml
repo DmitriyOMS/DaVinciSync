@@ -1,0 +1,51 @@
+<UserControl x:Class="DaVinciSync.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="28,24,28,24" MaxWidth="640" HorizontalAlignment="Left">
+      <TextBlock Text="Настройки" Style="{StaticResource H1}" Margin="0,0,0,4" />
+      <TextBlock Style="{StaticResource Caption}" FontSize="13" Margin="0,0,0,20" Text="Изменения сохраняются сразу." />
+
+      <TextBlock Text="Запуск и закрытие" Style="{StaticResource H2}" FontSize="16" Margin="0,0,0,10" />
+      <CheckBox x:Name="AutostartBox" Content="Запускать программу при запуске Windows" Margin="0,0,0,6"
+                Checked="Autostart_Changed" Unchecked="Autostart_Changed" />
+      <TextBlock Style="{StaticResource Caption}" FontSize="13" TextWrapping="Wrap" Margin="26,0,0,16"
+                 Text="Программа стартует свёрнутой в трей и выполняет проекты по расписанию. Если запуск был пропущен, она спросит, выполнить ли его." />
+      <TextBlock Text="При закрытии окна" Style="{StaticResource Caption}" Margin="0,0,0,4" />
+      <ComboBox x:Name="CloseBox" MinHeight="34" Width="280" HorizontalAlignment="Left" Margin="0,0,0,28"
+                VerticalContentAlignment="Center" SelectionChanged="Close_Changed" AutomationProperties.Name="При закрытии окна">
+        <ComboBoxItem Content="Спрашивать" />
+        <ComboBoxItem Content="Сворачивать в трей" />
+        <ComboBoxItem Content="Выходить из программы" />
+      </ComboBox>
+
+      <TextBlock Text="Облачные аккаунты" Style="{StaticResource H2}" FontSize="16" Margin="0,0,0,8" />
+      <Border Style="{StaticResource CardBorder}" Padding="6" Margin="0,0,0,8">
+        <Grid>
+          <ItemsControl x:Name="AccountList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <DockPanel MinHeight="36" Margin="10,2">
+                  <Button DockPanel.Dock="Right" Content="Выйти" Style="{StaticResource Small}" Tag="{Binding}" Click="SignOut_Click" />
+                  <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                    <Run Text="Яндекс Диск · " Foreground="{StaticResource Text3}" /><Run Text="{Binding Login, Mode=OneWay}" />
+                  </TextBlock>
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="NoAccounts" Text="Пока нет. Аккаунт подключается при добавлении облачного назначения в проект." Style="{StaticResource Caption}"
+                     FontSize="13" Margin="10,8" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+      <DockPanel Margin="0,0,0,4">
+        <Button DockPanel.Dock="Right" Content="Изменить" Style="{StaticResource Small}" Click="YandexApp_Click" />
+        <TextBlock x:Name="YandexAppText" Style="{StaticResource Caption}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" />
+      </DockPanel>
+      <TextBlock Style="{StaticResource Caption}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"
+                 Text="OneDrive и Google Диск появятся в следующих версиях." />
+
+      <TextBlock x:Name="VersionText" Style="{StaticResource Caption}" FontSize="12" Margin="0,28,0,0" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

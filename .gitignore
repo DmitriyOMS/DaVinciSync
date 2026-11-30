@@ -1,0 +1,21 @@
+# Сборка .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Готовые инсталляторы и публикация (собираются заново: app\build.cmd)
+app/artifacts/
+
+# Журналы сборки и установки инструментов
+app/build.log
+tools/install-dev-tools.log
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Промежуточный HTML руководства (PDF и .md остаются в репозитории)
+docs/Руководство/*.html

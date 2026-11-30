@@ -1,0 +1,13 @@
+<UserControl x:Class="DaVinciSync.App.Controls.WindowHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+  <!-- Полоса заголовка внутри окна: логотип слева вверху и подпись -->
+  <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Height="40">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+      <Image Source="pack://application:,,,/Assets/logo.png" Width="24" Height="24" Margin="0,0,10,0"
+             RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="Логотип" />
+      <TextBlock Text="{Binding Caption, ElementName=Root}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center" />
+    </StackPanel>
+  </Border>
+</UserControl>

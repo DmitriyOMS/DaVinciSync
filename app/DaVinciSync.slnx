@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DaVinciSync.Core/DaVinciSync.Core.csproj" />
+    <Project Path="src/DaVinciSync.App/DaVinciSync.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DaVinciSync.Core.Tests/DaVinciSync.Core.Tests.csproj" />
+  </Folder>
+</Solution>
